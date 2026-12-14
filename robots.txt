@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://goliunov.github.io/sitemap.xml
+Sitemap: https://goliunov.github.io/sitemap.txt

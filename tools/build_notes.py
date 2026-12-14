@@ -3,6 +3,7 @@
 Articles are adapted from Aleksander's Instagram carousels (@a.goliunov).
 Edit the ARTICLES list below, then run:  python tools/build_notes.py
 """
+import re
 import html
 import json
 from pathlib import Path
@@ -549,7 +550,10 @@ def main():
         d = notes / a["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(build_article(a, others), encoding="utf-8", newline="\n")
-    (ROOT / "sitemap.xml").write_text(build_sitemap(articles), encoding="utf-8", newline="\n")
+    sitemap = build_sitemap(articles)
+    (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8", newline="\n")
+    # plain-text twin, one URL per line: Search Console accepts it as a sitemap too
+    (ROOT / "sitemap.txt").write_text("\n".join(re.findall(r"<loc>([^<]+)</loc>", sitemap)) + "\n", encoding="utf-8", newline="\n")
     print(f"built {len(articles)} articles + index + sitemap")
 
 
