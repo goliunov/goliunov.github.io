@@ -531,7 +531,9 @@ def build_index(articles):
 
 
 def build_sitemap(articles):
-    urls = [(SITE + "/", articles[0]["date"]), (SITE + "/reaction/", "2026-10-22"), (SITE + "/book/", "2026-10-22"), (SITE + "/notes/", articles[0]["date"])]
+    # lastmod = when the page content really changed (programme, FAQ, audit form: 2026-10-29)
+    urls = [(SITE + "/", "2026-10-29"), (SITE + "/book/", "2026-10-29"), (SITE + "/reaction/", "2026-10-29"),
+            (SITE + "/notes/", articles[0]["date"]), (SITE + "/privacy/", "2026-10-29")]
     urls += [(f"{SITE}/notes/{a['slug']}/", a["date"]) for a in articles]
     rows = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
