@@ -16,6 +16,45 @@ IG = "https://www.instagram.com/a.goliunov/p/"
 # Each section: (heading or None, [blocks]); a block is a paragraph string or a list (bullets).
 ARTICLES = [
     {
+        "slug": "back-pain-in-the-car",
+        "date": "2026-12-09",
+        "ig": "DguOzmaDX6Y",
+        "title": "Back pain in the car? You're not alone.",
+        "seo_title": "Back pain in racing drivers: what the research says",
+        "description": "Back pain at the wheel is one of the most common problems racing drivers face and one of the least talked about. What studies of F1, rally and circuit drivers found — and why pain doesn't always mean damage.",
+        "lead": "Back pain in the car is one of the most common things drivers deal with, and one of the least talked about. Here's what the research says about the driver's spine.",
+        "sections": [
+            ("“I couldn't brake properly.”", [
+                "Qatar GP, November 2026. Lance Stroll strained his back in Friday practice. On Sunday he pulled in after 25 of 57 laps. A week later he skipped FP1 in Abu Dhabi to protect it.",
+            ]),
+            ("14 of 15 F1 drivers had low back pain at the wheel", [
+                "That was Formula 1 in 1982. It's a small study and the cars have changed since. But Qatar showed the problem hasn't gone away.",
+            ]),
+            ("Rally: 70%. Circuit racing: 26%.", [
+                "The low back was the top complaint in both groups. In circuit racers, seat comfort and driving posture were linked to lower back pain.",
+            ]),
+            ("Pain doesn't always mean damage", [
+                "MRI scans of top rally drivers showed no more spine wear than a reference group. And for persistent back pain, guidelines put exercise first, not rest.",
+                "The good news: it's something you can work on.",
+            ]),
+            ("Your back shouldn't decide how far you go", [
+                "I work on what loads your back in the car:",
+                ["Seating posture",
+                 "Trunk",
+                 "Breathing",
+                 "Prep for vibration and g-load"],
+                "Sharp or radiating pain? See a doctor first.",
+            ]),
+            ("Sources", [
+                ["Burton & Sandover, Applied Ergonomics, 1987",
+                 "Mansfield & Marshall, British Journal of Sports Medicine, 2001",
+                 "The Physician and Sportsmedicine, 2014",
+                 "Videman et al., Clinical Biomechanics, 2000",
+                 "The Lancet, 2018"],
+            ]),
+        ],
+    },
+    {
         "slug": "breathing-in-a-six-point-harness",
         "date": "2026-10-12",
         "ig": "DeZwufODDZu",
@@ -533,7 +572,7 @@ def build_index(articles):
 
 def build_sitemap(articles):
     # lastmod = when the page content really changed (programme, FAQ, audit form: 2026-10-29)
-    urls = [(SITE + "/", "2026-10-29"), (SITE + "/book/", "2026-10-29"), (SITE + "/reaction/", "2026-10-29"),
+    urls = [(SITE + "/", "2026-12-14"), (SITE + "/book/", "2026-10-29"), (SITE + "/reaction/", "2026-10-29"),
             (SITE + "/notes/", articles[0]["date"]), (SITE + "/privacy/", "2026-10-29")]
     urls += [(f"{SITE}/notes/{a['slug']}/", a["date"]) for a in articles]
     rows = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
